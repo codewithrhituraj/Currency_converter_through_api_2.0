@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currency Converter Pro</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="background-animation">
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+  </div>
+  
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+        <i class="fas fa-exchange-alt"></i>
+        <h1>Currency Converter Pro</h1>
+      </div>
+      <p class="subtitle">Real-time exchange rates at your fingertips</p>
+    </div>
+
+    <div class="converter-card">
+      <form id="converterForm">
+        <div class="amount-section">
+          <label for="amount">Amount</label>
+          <div class="amount-input-wrapper">
+            <input id="amount" type="number" value="1" min="0.01" step="0.01" />
+            <i class="fas fa-dollar-sign input-icon"></i>
+          </div>
+        </div>
+
+        <div class="currency-section">
+          <div class="currency-box from-currency">
+            <label>From</label>
+            <div class="select-container">
+              <img id="fromFlag" src="https://flagsapi.com/US/flat/64.png" alt="From Currency Flag" />
+              <select id="fromCurrency">
+                <option value="">Select Currency</option>
+              </select>
+              <i class="fas fa-chevron-down select-arrow"></i>
+            </div>
+          </div>
+
+          <div class="swap-button" id="swapButton">
+            <i class="fas fa-exchange-alt"></i>
+          </div>
+
+          <div class="currency-box to-currency">
+            <label>To</label>
+            <div class="select-container">
+              <img id="toFlag" src="https://flagsapi.com/IN/flat/64.png" alt="To Currency Flag" />
+              <select id="toCurrency">
+                <option value="">Select Currency</option>
+              </select>
+              <i class="fas fa-chevron-down select-arrow"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-section">
+          <div class="result-card" id="result">
+            <div class="result-content">
+              <span class="result-text">1 USD = ? INR</span>
+              <div class="loading-spinner" id="loadingSpinner">
+                <div class="spinner"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="convert-button" id="convertButton">
+          <span class="button-text">Convert Currency</span>
+          <i class="fas fa-arrow-right button-icon"></i>
+        </button>
+      </form>
+
+      <div class="rate-info" id="rateInfo">
+        <div class="rate-timestamp" id="rateTimestamp"></div>
+        <div class="rate-source">Data provided by multiple financial sources</div>
+      </div>
+    </div>
+
+    <div class="popular-rates" id="popularRates">
+      <h3>Popular Exchange Rates</h3>
+      <div class="rates-grid" id="ratesGrid">
+        <!-- Popular rates will be populated here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="countries.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
